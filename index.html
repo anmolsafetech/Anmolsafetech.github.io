@@ -1,3 +1,68 @@
+<!-- ADD THIS JUST BEFORE </body> -->
+
+<!-- EMAILJS SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("lmmjLDQqO-OZqQ5kb");
+})();
+
+// FORM SUBMIT
+document.addEventListener("DOMContentLoaded", function() {
+  const form = document.querySelector(".contact-form form");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm(
+      "service_default", // default service
+      "template_gyrv18a",
+      this
+    )
+    .then(function() {
+      alert("Enquiry sent successfully!");
+      form.reset();
+    }, function(error) {
+      alert("Failed to send enquiry. Try again.");
+      console.log(error);
+    });
+  });
+});
+</script>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/917887830790" target="_blank" id="whatsapp-btn">
+  💬
+</a>
+
+<style>
+#whatsapp-btn {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  background: #25D366;
+  color: white;
+  font-size: 22px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  z-index: 999;
+  transition: transform 0.2s;
+}
+
+#whatsapp-btn:hover {
+  transform: scale(1.1);
+}
+</style>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2360,3 +2425,4 @@
 </script>
 </body>
 </html>
+
