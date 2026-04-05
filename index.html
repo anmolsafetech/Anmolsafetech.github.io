@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anmol SafeTech Solutions — Safety Isn't Expensive, It's ANMOL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #0b0f14;
+    --dark:    #111820;
+    --panel:   #16202c;
+    --card:    #1c2a38;
+    --border:  #253446;
+    --orange:  #f96500;
+    --orange2: #ff8c35;
+    --yellow:  #f5c518;
+    --text:    #dde4ee;
+    --muted:   #7b90a8;
+    --white:   #ffffff;
+    --green:   #22c55e;
+    --radius:  6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ──────────────── NOISE OVERLAY ──────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.35;
+  }
+
+  /* ──────────────── TYPOGRAPHY ──────────────── */
+  .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+  .condensed { font-family: 'Barlow Condensed', sans-serif; }
+
+  h1,h2,h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; line-height: 1.05; }
+  h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+  h3 { font-size: 1.4rem; }
+
+  p { font-family: 'Barlow', sans-serif; font-weight: 300; }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    background: rgba(249,101,0,0.12);
+    border: 1px solid rgba(249,101,0,0.3);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  /* ──────────────── NAV ──────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    background: rgba(11,15,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: var(--orange);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .nav-logo-sub {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: var(--radius);
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--orange2) !important; color: var(--white) !important; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  .nav-hamburger span {
+    width: 24px; height: 2px;
+    background: var(--text);
+    display: block;
+    transition: all 0.3s;
+  }
+
+  /* ──────────────── HERO ──────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(249,101,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(249,101,0,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(249,101,0,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    bottom: -300px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,197,24,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-left {}
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .hero-eyebrow-line {
+    width: 40px; height: 2px;
+    background: var(--orange);
+  }
+
+  .hero-eyebrow-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    letter-spacing: 0.03em;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .hero-title .accent { color: var(--orange); }
+
+  .hero-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--orange2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,101,0,0.35); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text);
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+  .hero-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .hero-stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .hero-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+  }
+
+  .hero-stat-card:nth-child(2)::before { background: var(--yellow); }
+  .hero-stat-card:nth-child(3)::before { background: var(--green); }
+  .hero-stat-card:nth-child(4)::before { background: #60a5fa; }
+
+  .hero-stat-card:hover { transform: translateY(-4px); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ──────────────── TICKER ──────────────── */
+  .ticker-wrap {
+    background: var(--orange);
+    overflow: hidden;
+    padding: 10px 0;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .ticker-dot { width: 6px; height: 6px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ──────────────── SECTIONS ──────────────── */
+  section { padding: 90px 5%; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-header { margin-bottom: 56px; }
+
+  .section-header p {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-top: 12px;
+  }
+
+  /* ──────────────── ABOUT ──────────────── */
+  #about { background: var(--dark); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-left h2 { color: var(--white); margin-bottom: 20px; }
+
+  .about-left p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.8;
+  }
+
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .pillar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: border-color 0.25s;
+  }
+
+  .pillar:hover { border-color: var(--orange); }
+
+  .pillar-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pillar h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .pillar p { font-size: 0.82rem; color: var(--muted); margin: 0; }
+
+  .about-right {
+    position: relative;
+  }
+
+  .about-big-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-big-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(249,101,0,0.15) 0%, transparent 70%);
+  }
+
+  .about-big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .about-big-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .about-big-p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  .about-small-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .about-sm {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.25s;
+  }
+
+  .about-sm:hover { border-color: var(--orange); }
+
+  .about-sm-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .about-sm-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ──────────────── INDUSTRIES ──────────────── */
+  #industries { background: var(--black); }
+
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .industry-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: default;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .industry-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .industry-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+  .industry-card:hover::before { transform: scaleX(1); }
+
+  .industry-icon { font-size: 2.2rem; margin-bottom: 12px; }
+
+  .industry-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  /* ──────────────── PRODUCTS ──────────────── */
+  #products { background: var(--dark); }
+
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .cat-tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .cat-tab:hover { border-color: var(--orange); color: var(--orange); }
+  .cat-tab.active { background: var(--orange); border-color: var(--orange); color: var(--white); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 20px;
+    transition: all 0.25s;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-card:hover {
+    border-color: rgba(249,101,0,0.5);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  }
+
+  .product-emoji { font-size: 1.8rem; }
+
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .product-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .product-badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: rgba(249,101,0,0.15);
+    color: var(--orange);
+    border: 1px solid rgba(249,101,0,0.3);
+    width: fit-content;
+  }
+
+  .cat-section { display: none; }
+  .cat-section.active { display: block; }
+
+  /* ──────────────── FIRE SAFETY FEATURE ──────────────── */
+  #fire { background: var(--black); }
+
+  .fire-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .fire-classes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fire-class-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    transition: border-color 0.25s;
+  }
+
+  .fire-class-row:hover { border-color: rgba(249,101,0,0.4); }
+
+  .fire-badge {
+    min-width: 36px; height: 36px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  .fire-badge.a { background: rgba(34,197,94,0.2); color: #22c55e; }
+  .fire-badge.b { background: rgba(249,101,0,0.2); color: var(--orange); }
+  .fire-badge.c { background: rgba(96,165,250,0.2); color: #60a5fa; }
+  .fire-badge.d { background: rgba(192,132,252,0.2); color: #c084fc; }
+  .fire-badge.e { background: rgba(245,197,24,0.2); color: var(--yellow); }
+  .fire-badge.f { background: rgba(248,113,113,0.2); color: #f87171; }
+
+  .fire-class-info {}
+
+  .fire-class-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .fire-class-materials { font-size: 0.78rem; color: var(--muted); }
+
+  .extinguisher-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .ext-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.25s;
+  }
+
+  .ext-card:hover { border-color: var(--orange); transform: translateY(-2px); }
+
+  .ext-icon { font-size: 1.8rem; margin-bottom: 10px; }
+
+  .ext-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .ext-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  /* ──────────────── FALL PROTECTION ──────────────── */
+  #fall { background: var(--dark); }
+
+  .hierarchy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .hierarchy-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    transition: border-color 0.25s;
+  }
+
+  .hierarchy-step:hover { border-color: var(--orange); }
+
+  .hierarchy-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--orange);
+    opacity: 0.5;
+    line-height: 1;
+    min-width: 32px;
+  }
+
+  .hierarchy-content h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .hierarchy-content p { font-size: 0.82rem; color: var(--muted); }
+
+  .trauma-box {
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+
+  .trauma-box h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: #ef4444;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .trauma-box p { font-size: 0.85rem; color: var(--muted); }
+
+  /* ──────────────── STANDARDS ──────────────── */
+  #standards { background: var(--black); }
+
+  .standards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .std-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: all 0.25s;
+  }
+
+  .std-card:hover { border-color: var(--orange); }
+
+  .std-code {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+
+  .std-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ──────────────── LED SIGNAGES ──────────────── */
+  #led { background: var(--dark); }
+
+  .led-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .led-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .led-feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+  }
+
+  .led-feature-icon { font-size: 1.4rem; }
+
+  .led-feature-text {}
+
+  .led-feature-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .led-feature-value { font-size: 0.78rem; color: var(--muted); }
+
+  .led-models {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .led-model-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: all 0.25s;
+  }
+
+  .led-model-card:hover { border-color: rgba(34,197,94,0.4); }
+
+  .led-model-id {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .led-model-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .led-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .led-spec-item { font-size: 0.75rem; color: var(--muted); }
+  .led-spec-item span { color: var(--text); font-weight: 500; }
+
+  /* ──────────────── CONTACT ──────────────── */
+  #contact { background: var(--black); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info h2 { color: var(--white); margin-bottom: 20px; }
+
+  .contact-info p { color: var(--muted); margin-bottom: 32px; line-height: 1.8; }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    transition: border-color 0.25s;
+  }
+
+  .contact-item:hover { border-color: var(--orange); }
+
+  .contact-item-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-item-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .contact-item-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .contact-item-value a {
+    color: var(--orange);
+    text-decoration: none;
+  }
+
+  .contact-item-value a:hover { text-decoration: underline; }
+
+  .contact-form {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px;
+  }
+
+  .contact-form h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.88rem;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--orange); }
+
+  .form-group textarea { height: 100px; resize: vertical; }
+
+  .form-group select option { background: var(--dark); }
+
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--orange);
+    border: none;
+    border-radius: 6px;
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .form-submit:hover { background: var(--orange2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,101,0,0.3); }
+
+  /* ──────────────── FOOTER ──────────────── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 60px 5% 30px;
+  }
+
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand {}
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    text-decoration: none;
+  }
+
+  .footer-logo-icon {
+    width: 40px; height: 40px;
+    background: var(--orange);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .footer-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .footer-tagline {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .footer-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .footer-col ul li a {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--orange); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  .footer-cert {
+    display: flex;
+    gap: 12px;
+  }
+
+  .cert-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ──────────────── ANIMATIONS ──────────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ──────────────── MOBILE NAV ──────────────── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 5%;
+    z-index: 998;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ──────────────── RESPONSIVE ──────────────── */
+  @media (max-width: 1024px) {
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    .hero-right { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .fire-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .industries-grid { grid-template-columns: repeat(3, 1fr); }
+    .led-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    section { padding: 60px 5%; }
+    .about-pillars { grid-template-columns: 1fr; }
+    .industries-grid { grid-template-columns: repeat(2, 1fr); }
+    .extinguisher-cards { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .standards-grid { grid-template-columns: 1fr; }
+    .about-small-cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title { font-size: 3rem; }
+    .industries-grid { grid-template-columns: repeat(2, 1fr); }
+    .cat-tabs { gap: 6px; }
+    .cat-tab { font-size: 0.7rem; padding: 6px 10px; }
+  }
+
+  /* ──────────────── ACCENT LINE ──────────────── */
+  .accent-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .accent-line-bar {
+    width: 48px; height: 3px;
+    background: var(--orange);
+  }
+
+  /* ──────────────── BACK TO TOP ──────────────── */
+  #back-top {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    width: 44px; height: 44px;
+    background: var(--orange);
+    border: none;
+    border-radius: 6px;
+    color: var(--white);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 997;
+    transition: all 0.25s;
+  }
+
+  #back-top.show { display: flex; }
+  #back-top:hover { background: var(--orange2); transform: translateY(-3px); }
+
+  /* safety notice strip */
+  .notice {
+    background: rgba(245,197,24,0.08);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 6px;
+    padding: 14px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 24px;
+  }
+
+  .notice-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .notice-text { font-size: 0.82rem; color: var(--muted); }
+  .notice-text strong { color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🛡️</div>
+    <div>
+      <div class="nav-logo-text">ANMOL SAFETECH</div>
+      <div class="nav-logo-sub">Solutions · Nashik</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#fire">Fire Safety</a></li>
+    <li><a href="#fall">Fall Protection</a></li>
+    <li><a href="#led">LED Signages</a></li>
+    <li><a href="#standards">Standards</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#industries" onclick="closeMobile()">Industries</a>
+  <a href="#products" onclick="closeMobile()">Products</a>
+  <a href="#fire" onclick="closeMobile()">Fire Safety</a>
+  <a href="#fall" onclick="closeMobile()">Fall Protection</a>
+  <a href="#led" onclick="closeMobile()">LED Signages</a>
+  <a href="#standards" onclick="closeMobile()">Standards</a>
+  <a href="#contact" onclick="closeMobile()">Get a Quote</a>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Nashik's #1 Safety Solutions Provider</span>
+      </div>
+
+      <h1 class="hero-title">
+        SAFETY<br>
+        ISN'T<br>
+        EXPENSIVE
+      </h1>
+      <div class="hero-subtitle">IT'S <span style="color:var(--orange)">"ANMOL"</span></div>
+
+      <p class="hero-desc">
+        Your complete one-stop shop for industrial safety — PPE, fire protection, fall systems, road safety, and more. 200+ ISI/CE-certified products across 12 categories, serving industries across Nashik and Maharashtra.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">
+          🗂️ Browse All Products
+        </a>
+        <a href="#contact" class="btn-secondary">
+          📞 Get a Quote
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-stat-card fade-up">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Products in Catalog</div>
+      </div>
+      <div class="hero-stat-card fade-up" style="transition-delay:0.1s">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Safety Categories</div>
+      </div>
+      <div class="hero-stat-card fade-up" style="transition-delay:0.2s">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">ISI/CE Certified</div>
+      </div>
+      <div class="hero-stat-card fade-up" style="transition-delay:0.3s">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Industries Served</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TICKER ═══════════════════ -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-dot"></span>Head Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fire Safety Equipment</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fall Protection Systems</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Respiratory Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Hand Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Foot Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Hearing Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Eye & Face Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Road & Parking Safety</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Work Wear & Clothing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>LOTO Equipment</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>LED Signages</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Spill Control Kits</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>General Safety</span>
+    <!-- duplicate for infinite loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span>Head Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fire Safety Equipment</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fall Protection Systems</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Respiratory Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Hand Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Foot Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Hearing Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Eye & Face Protection</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Road & Parking Safety</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Work Wear & Clothing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>LOTO Equipment</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>LED Signages</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-left fade-up">
+        <div class="tag">Who We Are</div>
+        <h2 style="color:var(--white)">Your Complete Safety<br>Solutions Partner</h2>
+        <p>Anmol SafeTech Solutions is a professionally driven organisation committed to safeguarding lives and creating safer workplaces across industries. Founded with a strong sense of responsibility, we operate on the belief that safety is not an expense — it's a necessity.</p>
+        <p>We are a reliable one-stop solution provider offering a comprehensive range of industrial safety products — PPE, Fire Safety Systems, Road & Traffic Safety, and General Safety equipment. All products are sourced from reputed indigenous and multinational manufacturers, ensuring compliance with ISI, CE, EN, and industry safety standards.</p>
+
+        <div class="about-pillars">
+          <div class="pillar">
+            <span class="pillar-icon">🏭</span>
+            <div>
+              <h4>Complete Range</h4>
+              <p>Head-to-toe PPE, fire protection, and road safety under one roof.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">✅</span>
+            <div>
+              <h4>Certified Quality</h4>
+              <p>ISI-marked and standard-compliant from trusted manufacturers.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">🎯</span>
+            <div>
+              <h4>Industry Expertise</h4>
+              <p>Construction, manufacturing, electrical, chemical, and infrastructure.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">🤝</span>
+            <div>
+              <h4>Ethical Service</h4>
+              <p>Transparent dealings and long-term relationship building.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right fade-up" style="transition-delay:0.2s">
+        <div class="about-big-card">
+          <div class="about-big-num">12</div>
+          <div class="about-big-label">Safety Categories</div>
+          <p class="about-big-p">From fire extinguishers to fall arrestors, from respiratory masks to road barriers — everything a facility needs to be fully compliant and fully protected.</p>
+        </div>
+
+        <div class="about-small-cards">
+          <div class="about-sm">
+            <div class="about-sm-num">200+</div>
+            <div class="about-sm-label">Products</div>
+          </div>
+          <div class="about-sm">
+            <div class="about-sm-num">100%</div>
+            <div class="about-sm-label">ISI / CE Certified</div>
+          </div>
+          <div class="about-sm">
+            <div class="about-sm-num">GeM</div>
+            <div class="about-sm-label">Govt. e-Market</div>
+          </div>
+          <div class="about-sm">
+            <div class="about-sm-num">3.0</div>
+            <div class="about-sm-label">Edition Catalog</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ INDUSTRIES ═══════════════════ -->
+<section id="industries">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">Industries We Serve</div>
+      <h2 style="color:var(--white)">Built For Every Sector</h2>
+      <p>From construction sites to chemical plants — our products are selected specifically for the hazards each industry faces.</p>
+    </div>
+
+    <div class="industries-grid">
+      <div class="industry-card fade-up">
+        <div class="industry-icon">🏗️</div>
+        <div class="industry-name">Construction</div>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay:0.05s">
+        <div class="industry-icon">🏭</div>
+        <div class="industry-name">Manufacturing</div>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay:0.1s">
+        <div class="industry-icon">⚗️</div>
+        <div class="industry-name">Chemicals & Pharma</div>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay:0.15s">
+        <div class="industry-icon">🛣️</div>
+        <div class="industry-name">Road & Parking</div>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay:0.2s">
+        <div class="industry-icon">🔥</div>
+        <div class="industry-name">Fire & Emergency</div>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay:0.05s">
+        <div class="industry-icon">⚡</div>
+        <div class="industry-name">Electrical & Utilities</div>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay:0.1s">
+        <div class="industry-icon">🌾</div>
+        <div class="industry-name">Agriculture</div>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay:0.15s">
+        <div class="industry-icon">🍷</div>
+        <div class="industry-name">Wineries & Food</div>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay:0.2s">
+        <div class="industry-icon">🏛️</div>
+        <div class="industry-name">Government & NHAI</div>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay:0.25s">
+        <div class="industry-icon">💊</div>
+        <div class="industry-name">Pharmaceuticals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PRODUCTS ═══════════════════ -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">Complete Product Range</div>
+      <h2 style="color:var(--white)">200+ Safety Products</h2>
+      <p>Browse all 12 categories. Every product is ISI/CE certified and sourced from trusted manufacturers.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="cat-tabs fade-up" id="catTabs">
+      <button class="cat-tab active" data-cat="head">🪖 Head</button>
+      <button class="cat-tab" data-cat="eye">🥽 Eye & Face</button>
+      <button class="cat-tab" data-cat="foot">👢 Foot</button>
+      <button class="cat-tab" data-cat="hearing">👂 Hearing</button>
+      <button class="cat-tab" data-cat="respiratory">😷 Respiratory</button>
+      <button class="cat-tab" data-cat="hand">🧤 Hand</button>
+      <button class="cat-tab" data-cat="fire">🧯 Fire Safety</button>
+      <button class="cat-tab" data-cat="signage">🪧 Signage</button>
+      <button class="cat-tab" data-cat="workwear">🦺 Work Wear</button>
+      <button class="cat-tab" data-cat="road">🚧 Road Safety</button>
+      <button class="cat-tab" data-cat="fall">🪝 Fall Protection</button>
+      <button class="cat-tab" data-cat="general">🔧 General Safety</button>
+    </div>
+
+    <!-- HEAD PROTECTION -->
+    <div class="cat-section active" id="cat-head">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🪖</div><div class="product-name">Impact Safety Helmet</div><div class="product-desc">HDPE shell, 6-point suspension. General construction and factory floor use.</div><div class="product-badge">IS 2925</div></div>
+        <div class="product-card"><div class="product-emoji">🪖</div><div class="product-name">Executive Helmet</div><div class="product-desc">ABS shell, ratchet wheel adjustment, 6-point suspension. For supervisors and engineers.</div><div class="product-badge">IS 2925</div></div>
+        <div class="product-card"><div class="product-emoji">🪖</div><div class="product-name">Loader Safety Helmet</div><div class="product-desc">ABS with reinforced 4-point chin strap. For crane operators and overhead work.</div><div class="product-badge">IS 2925</div></div>
+        <div class="product-card"><div class="product-emoji">🪖</div><div class="product-name">Welding Shield Helmet</div><div class="product-desc">ABS with integrated flip-down shade 5/10 filter lens. MIG, stick, and spot welding.</div><div class="product-badge">IS 2925 + IS 1179</div></div>
+        <div class="product-card"><div class="product-emoji">🪖</div><div class="product-name">Face Shield Helmet</div><div class="product-desc">ABS with flip-down polycarbonate visor. For grinding and chipping.</div><div class="product-badge">IS 2925</div></div>
+        <div class="product-card"><div class="product-emoji">🪖</div><div class="product-name">Cooling / Vented Helmet</div><div class="product-desc">HDPE with ventilation channels. Reduces internal temperature — ideal for outdoor summer work.</div><div class="product-badge">IS 2925</div></div>
+        <div class="product-card"><div class="product-emoji">🧢</div><div class="product-name">Bump Cap</div><div class="product-desc">ABS in baseball cap form for low-headroom areas. Light impact only.</div><div class="product-badge">EN 812</div></div>
+        <div class="product-card"><div class="product-emoji">🪖</div><div class="product-name">ABS Helmet</div><div class="product-desc">Superior chemical resistance. Wide temperature range. Chemical plant & electrical use.</div><div class="product-badge">IS 2925</div></div>
+        <div class="product-card"><div class="product-emoji">🔦</div><div class="product-name">Torch Light Helmet</div><div class="product-desc">HDPE with integrated COB LED. Confined space, underground, and night operations.</div><div class="product-badge">IS 2925</div></div>
+      </div>
+    </div>
+
+    <!-- EYE & FACE -->
+    <div class="cat-section" id="cat-eye">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🕶️</div><div class="product-name">Facial Safety Eyewear</div><div class="product-desc">Wrap-around protection from flying particles and UV.</div><div class="product-badge">IS 5983</div></div>
+        <div class="product-card"><div class="product-emoji">🕶️</div><div class="product-name">Executive Choice Spectacle</div><div class="product-desc">Premium wraparound spectacle for supervisors and engineers on site.</div><div class="product-badge">IS 5983</div></div>
+        <div class="product-card"><div class="product-emoji">🕶️</div><div class="product-name">Welders Choice Spectacle</div><div class="product-desc">Filter shade spectacle for gas welding and cutting operations.</div><div class="product-badge">IS 1179</div></div>
+        <div class="product-card"><div class="product-emoji">🥽</div><div class="product-name">Arc Welders Choice Goggles</div><div class="product-desc">Full goggle protection for electric arc welding with side protection.</div><div class="product-badge">IS 1179</div></div>
+        <div class="product-card"><div class="product-emoji">🕶️</div><div class="product-name">Prescription Safety Eyewear</div><div class="product-desc">Safety-rated lenses ground to worker's prescription in safety-rated frame.</div><div class="product-badge">IS 5983</div></div>
+        <div class="product-card"><div class="product-emoji">🛡️</div><div class="product-name">Face Shield</div><div class="product-desc">Full face polycarbonate visor against molten metal splash and high-velocity particles.</div><div class="product-badge">IS 8521</div></div>
+        <div class="product-card"><div class="product-emoji">🕶️</div><div class="product-name">Premium Safety Eyewear</div><div class="product-desc">High-spec anti-scratch, anti-fog lens for continuous industrial wear.</div><div class="product-badge">IS 5983</div></div>
+        <div class="product-card"><div class="product-emoji">🛡️</div><div class="product-name">Face Shield Clip</div><div class="product-desc">Polycarbonate visor clips to helmet brim. Compatible with front-brim helmets.</div><div class="product-badge">IS 8521</div></div>
+        <div class="product-card"><div class="product-emoji">🥽</div><div class="product-name">Chemical Environment Goggles</div><div class="product-desc">Indirect-vent sealed chemical splash goggles. Full face seal protection.</div><div class="product-badge">EN 166</div></div>
+        <div class="product-card"><div class="product-emoji">🕶️</div><div class="product-name">Worker's Choice Spectacles</div><div class="product-desc">Economical daily-wear spectacle for general industrial environments.</div><div class="product-badge">IS 5983</div></div>
+        <div class="product-card"><div class="product-emoji">🧢</div><div class="product-name">Disposable Bouffant Cap</div><div class="product-desc">Non-woven disposable cap for food processing, pharma, and cleanroom hair containment.</div><div class="product-badge">IS</div></div>
+      </div>
+      <div class="notice" style="margin-top:24px">
+        <span class="notice-icon">💧</span>
+        <div class="notice-text"><strong>Eye Wash Station available</strong> — We also stock pedal-operated, wall-mounted, portable eye wash stations, eye wash bottles (500ml), and combination safety showers meeting ANSI Z358.1.</div>
+      </div>
+    </div>
+
+    <!-- FOOT PROTECTION -->
+    <div class="cat-section" id="cat-foot">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">👟</div><div class="product-name">Leather Single Density PVC</div><div class="product-desc">Full grain leather upper, single density PVC sole. General factory and mild industrial.</div><div class="product-badge">IS 15298 S1</div></div>
+        <div class="product-card"><div class="product-emoji">👟</div><div class="product-name">Leather Double Density</div><div class="product-desc">Dual-density sole (soft inner + hard outer). All-day factory wear with better comfort.</div><div class="product-badge">IS 15298 S2</div></div>
+        <div class="product-card"><div class="product-emoji">👢</div><div class="product-name">High Ankle Safety Shoes</div><div class="product-desc">Full grain leather, high ankle support. Construction, quarry, outdoor uneven terrain.</div><div class="product-badge">IS 15298 S3</div></div>
+        <div class="product-card"><div class="product-emoji">👟</div><div class="product-name">Leather Slip-On Safety Shoes</div><div class="product-desc">Elasticated entry — for vehicle operators and workers who frequently remove footwear.</div><div class="product-badge">IS 15298</div></div>
+        <div class="product-card"><div class="product-emoji">👟</div><div class="product-name">Suede Leather Safety Shoes</div><div class="product-desc">Nubuck/suede finish. For supervisors, site engineers, and client-facing site visits.</div><div class="product-badge">IS 15298</div></div>
+        <div class="product-card"><div class="product-emoji">👟</div><div class="product-name">Fabric Sports Type Safety</div><div class="product-desc">Mesh upper, PU sole. Lighter build for long shifts, hot environments, younger workforce.</div><div class="product-badge">IS 15298</div></div>
+        <div class="product-card"><div class="product-emoji">👟</div><div class="product-name">PVC Injection Moulded Shoes</div><div class="product-desc">One-piece PVC moulded. Chemical plants, wet environments, outdoor wet season.</div><div class="product-badge">IS 15298</div></div>
+        <div class="product-card"><div class="product-emoji">👢</div><div class="product-name">PVC Half Gum Boot</div><div class="product-desc">One-piece rubber/PVC. Wet, muddy, and mildly chemical-contaminated floors.</div><div class="product-badge">IS 15298</div></div>
+        <div class="product-card"><div class="product-emoji">👟</div><div class="product-name">Executive Safety Shoes</div><div class="product-desc">Premium polished leather with leather-look PU sole. For plant managers and directors.</div><div class="product-badge">IS 15298</div></div>
+        <div class="product-card"><div class="product-emoji">👟</div><div class="product-name">Executive Slip-On</div><div class="product-desc">Laceless premium leather for ease of use in professional environments.</div><div class="product-badge">IS 15298</div></div>
+      </div>
+    </div>
+
+    <!-- HEARING -->
+    <div class="cat-section" id="cat-hearing">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🎧</div><div class="product-name">SPA2 Ear Muffs — Basic</div><div class="product-desc">SNR 26–28 dB. Factory machinery and compressors (90–105 dB environments).</div><div class="product-badge">EN 352-1</div></div>
+        <div class="product-card"><div class="product-emoji">🎧</div><div class="product-name">Premium Ear Muffs</div><div class="product-desc">SNR 30–33 dB. Gel-filled cushions. Heavy machinery and generators (100–115 dB).</div><div class="product-badge">EN 352-1</div></div>
+        <div class="product-card"><div class="product-emoji">🎧</div><div class="product-name">Helmet-Attachable Ear Muffs</div><div class="product-desc">SNR 26–30 dB. Clips to helmet side slots — no separate headband needed.</div><div class="product-badge">EN 352-3</div></div>
+        <div class="product-card"><div class="product-emoji">🎧</div><div class="product-name">Sound Controller Muffs</div><div class="product-desc">SNR 25–32 dB. Suppresses harmful impulse noise while passing normal speech through.</div><div class="product-badge">EN 352-4</div></div>
+        <div class="product-card"><div class="product-emoji">🔇</div><div class="product-name">Foam Ear Plugs (Uncorded)</div><div class="product-desc">SNR 32–38 dB. Highest attenuation per cost. Roll-and-insert technique required.</div><div class="product-badge">EN 352-2</div></div>
+        <div class="product-card"><div class="product-emoji">🔇</div><div class="product-name">Corded Ear Plugs</div><div class="product-desc">SNR 32–37 dB. Cord keeps plugs accessible between uses — hangs around neck.</div><div class="product-badge">EN 352-2</div></div>
+        <div class="product-card"><div class="product-emoji">🔇</div><div class="product-name">Silicone Ear Plugs</div><div class="product-desc">SNR 24–28 dB. Reusable, washable. Economical for repeated daily use.</div><div class="product-badge">EN 352-2</div></div>
+        <div class="product-card"><div class="product-emoji">🔇</div><div class="product-name">3-Flange Ear Plugs</div><div class="product-desc">SNR 26–30 dB. 3-flange creates 3-point seal — less technique dependent than foam.</div><div class="product-badge">EN 352-2</div></div>
+        <div class="product-card"><div class="product-emoji">📦</div><div class="product-name">Ear Plug Dispenser</div><div class="product-desc">Wall-mounted unit holds 200–500 pairs. Keeps protection available at zone entries.</div><div class="product-badge">Refillable</div></div>
+      </div>
+    </div>
+
+    <!-- RESPIRATORY -->
+    <div class="cat-section" id="cat-respiratory">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">😷</div><div class="product-name">Disposable 3-Ply Mask</div><div class="product-desc">Basic droplet barrier — medical/general use. Not rated for industrial particulates.</div><div class="product-badge">Medical Grade</div></div>
+        <div class="product-card"><div class="product-emoji">😷</div><div class="product-name">N95 / FFP2 Flat Fold Mask</div><div class="product-desc">APF 10, 94–95% filtration. Metal fabrication, flour dust, coal dust.</div><div class="product-badge">N95 / EN 149 FFP2</div></div>
+        <div class="product-card"><div class="product-emoji">😷</div><div class="product-name">Flat Fold with Valve Mask</div><div class="product-desc">FFP2 with exhalation valve. Reduces heat and moisture build-up for extended wear.</div><div class="product-badge">EN 149 FFP2</div></div>
+        <div class="product-card"><div class="product-emoji">😷</div><div class="product-name">Molded Cup Mask</div><div class="product-desc">FFP3 molded cup. APF 20. Silica, asbestos, pharmaceutical, high-toxic dust.</div><div class="product-badge">EN 149 FFP3</div></div>
+        <div class="product-card"><div class="product-emoji">😷</div><div class="product-name">Half Face Mask (Cartridge)</div><div class="product-desc">APF 10. Accepts EN 14387 cartridges for gases and particles. Reusable.</div><div class="product-badge">EN 140</div></div>
+        <div class="product-card"><div class="product-emoji">🎭</div><div class="product-name">Full Face Reusable Mask</div><div class="product-desc">APF 20. Combined eye and respiratory protection. Chemical manufacturing, spray painting.</div><div class="product-badge">EN 136</div></div>
+        <div class="product-card"><div class="product-emoji">🎭</div><div class="product-name">Gas Mask with Cartridge</div><div class="product-desc">Accepts ABEK+P3 combination cartridges for multiple gas classes and particles.</div><div class="product-badge">EN 136 + EN 14387</div></div>
+        <div class="product-card"><div class="product-emoji">🏃</div><div class="product-name">Escape Hood</div><div class="product-desc">Passive emergency protection. For chemical handling areas — enables safe escape from hazardous environments.</div><div class="product-badge">EN 403</div></div>
+        <div class="product-card"><div class="product-emoji">🔵</div><div class="product-name">SCBA</div><div class="product-desc">APF 10,000+. Own air supply. Confined space, IDLH environments. Complete isolation.</div><div class="product-badge">EN 137 / IS 10245</div></div>
+      </div>
+    </div>
+
+    <!-- HAND PROTECTION -->
+    <div class="cat-section" id="cat-hand">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Cotton Knitted Gloves</div><div class="product-desc">Lightweight general handling. Food processing, light packaging, general labour.</div><div class="product-badge">IS 6994</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Hosiery Hand Gloves</div><div class="product-desc">Comfortable knitted gloves for light industrial tasks and material handling.</div><div class="product-badge">IS 6994</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Canvas Hand Gloves</div><div class="product-desc">Heavy duty canvas for rough material handling, construction, and demolition.</div><div class="product-badge">IS 6994</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">DOTTED Cotton Gloves</div><div class="product-desc">PVC dots for grip. Most popular — factories, construction, warehousing.</div><div class="product-badge">IS 6994</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Nitrile Palm Coated</div><div class="product-desc">EN 388. Oil and grease resistance. Assembly, automotive, warehousing.</div><div class="product-badge">EN 388</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Double Dipped Nitrile</div><div class="product-desc">Heavy chemical protection. Full nitrile coating for chemical splash environments.</div><div class="product-badge">EN 374</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Fully Nitrile Coated Gloves</div><div class="product-desc">Complete nitrile coverage for oil, grease, and mild chemical handling.</div><div class="product-badge">EN 374</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">PVC Fully Dipped Gloves</div><div class="product-desc">Heavy-duty PVC for wet work, fish processing, and chemical environments.</div><div class="product-badge">EN 374</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Cut Level 5 Gloves</div><div class="product-desc">Maximum cut resistance (ISO Level E/F). Metal fabrication, glass handling, blades.</div><div class="product-badge">EN 388 Level E</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Kevlar Liner Gloves</div><div class="product-desc">Aramid Kevlar fibre. Cut and heat resistant liner. Foundry and fabrication.</div><div class="product-badge">EN 388 + EN 407</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Chain-Mesh Gloves</div><div class="product-desc">Stainless steel chain mesh for meat processing, butchery, and blade-heavy industries.</div><div class="product-badge">EN 388</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Impact Resistant Gloves</div><div class="product-desc">TPR impact protection on back of hand. Heavy machinery operators.</div><div class="product-badge">EN 388 F</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">PU Palm Coated Gloves</div><div class="product-desc">Thin PU coating for precision dexterity. Electronics assembly, PCB work.</div><div class="product-badge">EN 388</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Latex Examination Gloves</div><div class="product-desc">Natural rubber latex for healthcare and laboratory examination.</div><div class="product-badge">EN 455</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Nitrile Examination Gloves</div><div class="product-desc">Latex-free nitrile for healthcare and chemical labs. Preferred alternative to latex.</div><div class="product-badge">EN 455</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Plastic Disposable Gloves</div><div class="product-desc">Single-use PE gloves for food handling, light cleaning, and non-critical tasks.</div><div class="product-badge">Food Grade</div></div>
+        <div class="product-card"><div class="product-emoji">🧤</div><div class="product-name">Arm Protector Sleeve</div><div class="product-desc">Extended arm coverage for welding, grinding, and chemical splash protection.</div><div class="product-badge">EN 388</div></div>
+        <div class="product-card"><div class="product-emoji">⚡</div><div class="product-name">Electrical Safety Gloves</div><div class="product-desc">Class 0 to Class 4. Dielectric rubber gloves for LT/HT electrical maintenance.</div><div class="product-badge">IS 4770 / EN 60903</div></div>
+      </div>
+    </div>
+
+    <!-- FIRE SAFETY -->
+    <div class="cat-section" id="cat-fire">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🧯</div><div class="product-name">ABC DCP Extinguisher</div><div class="product-desc">1–9kg portable and 25–75kg trolley. For Class A, B, C, E fires. IS 2171/4308.</div><div class="product-badge">IS 2171</div></div>
+        <div class="product-card"><div class="product-emoji">🧯</div><div class="product-name">CO₂ Extinguisher</div><div class="product-desc">2–22.5kg. Zero residue — the only extinguisher safe for electronics and server rooms.</div><div class="product-badge">IS 2878</div></div>
+        <div class="product-card"><div class="product-emoji">🧯</div><div class="product-name">Foam (AFFF) Extinguisher</div><div class="product-desc">6–100L. For Class B liquid fires. Petrol/diesel storage, paint shops, airports.</div><div class="product-badge">IS 13386</div></div>
+        <div class="product-card"><div class="product-emoji">⭕</div><div class="product-name">Fire Ball Extinguisher (AFO)</div><div class="product-desc">Throws into fire or mounts passively. Activates in 3–10 seconds. 24/7 passive protection.</div><div class="product-badge">AFO Standard</div></div>
+        <div class="product-card"><div class="product-emoji">🔴</div><div class="product-name">Ceiling Mounted Auto Fire Extinguisher</div><div class="product-desc">Automatic discharge on heat detection. Generator rooms, fuse boxes.</div><div class="product-badge">Automatic</div></div>
+        <div class="product-card"><div class="product-emoji">🚨</div><div class="product-name">Smoke Detector Systems</div><div class="product-desc">Photoelectric/ionisation/combination. IS 2189 compliant installation and supply.</div><div class="product-badge">IS 2189</div></div>
+        <div class="product-card"><div class="product-emoji">🚿</div><div class="product-name">Fire Sprinkler Systems</div><div class="product-desc">Wet/dry/deluge systems. NBC 2016 mandatory for buildings over 15m. IS 15105.</div><div class="product-badge">IS 15105</div></div>
+        <div class="product-card"><div class="product-emoji">🟥</div><div class="product-name">Fire Blankets</div><div class="product-desc">For smothering small fires and wrapping a fire victim. Kitchen and lab use.</div><div class="product-badge">EN 1869</div></div>
+        <div class="product-card"><div class="product-emoji">🟧</div><div class="product-name">Welding Blankets</div><div class="product-desc">550°C rated. Protects surfaces from welding spatter. Part of Hot Work Permit kit.</div><div class="product-badge">550°C Rating</div></div>
+        <div class="product-card"><div class="product-emoji">🪣</div><div class="product-name">Sand Bucket Stand</div><div class="product-desc">Sand-filled bucket and stand system for Class D metal fire emergencies.</div><div class="product-badge">IS 2190</div></div>
+        <div class="product-card"><div class="product-emoji">🔴</div><div class="product-name">Fire Hose Reel</div><div class="product-desc">Fixed water supply for initial fire attack on Class A combustibles.</div><div class="product-badge">IS 884</div></div>
+        <div class="product-card"><div class="product-emoji">📦</div><div class="product-name">FRP Fire Extinguisher Box</div><div class="product-desc">Fibre reinforced polymer enclosure for outdoor extinguisher protection.</div><div class="product-badge">Weather Resistant</div></div>
+        <div class="product-card"><div class="product-emoji">🪜</div><div class="product-name">Emergency Escape Rescue Ladder</div><div class="product-desc">Quick-deploy rope/steel ladder for emergency window egress.</div><div class="product-badge">Emergency Use</div></div>
+        <div class="product-card"><div class="product-emoji">🪧</div><div class="product-name">Fire Safety Signages</div><div class="product-desc">Fire exit signs, extinguisher location signs, assembly point — photoluminescent and LED.</div><div class="product-badge">IS 9457</div></div>
+      </div>
+    </div>
+
+    <!-- SIGNAGE & FLOOR MARKING -->
+    <div class="cat-section" id="cat-signage">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🟡</div><div class="product-name">Floor Marking Tapes</div><div class="product-desc">PVC floor tape in yellow, red, green, white for 5S demarcation and walkway marking.</div><div class="product-badge">5S / IS</div></div>
+        <div class="product-card"><div class="product-emoji">⬛</div><div class="product-name">Anti-Skid Tapes</div><div class="product-desc">Grit-surfaced self-adhesive tape for stair edges, ramps, and slippery walkways.</div><div class="product-badge">Anti-Slip</div></div>
+        <div class="product-card"><div class="product-emoji">🔆</div><div class="product-name">Reflective Tapes</div><div class="product-desc">Retroreflective self-adhesive tape for vehicles, equipment, and hazard marking.</div><div class="product-badge">IS 5182</div></div>
+        <div class="product-card"><div class="product-emoji">🪧</div><div class="product-name">Floor Standee Signage</div><div class="product-desc">Free-standing A-frame safety signs for temporary hazard areas and wet floors.</div><div class="product-badge">IS 9457</div></div>
+        <div class="product-card"><div class="product-emoji">🖼️</div><div class="product-name">Floor Sticker Signages</div><div class="product-desc">Self-adhesive floor decals for social distancing, directional, and hazard marking.</div><div class="product-badge">IS 9457</div></div>
+        <div class="product-card"><div class="product-emoji">🔆</div><div class="product-name">Reflective Sheets</div><div class="product-desc">Engineering/high-intensity/diamond grade retroreflective sheeting for signs.</div><div class="product-badge">IS 5182 Type I–III</div></div>
+        <div class="product-card"><div class="product-emoji">🌟</div><div class="product-name">Glowing Tape</div><div class="product-desc">Photoluminescent tape — charges in light and glows for hours. Emergency exit marking.</div><div class="product-badge">ISO 16069</div></div>
+        <div class="product-card"><div class="product-emoji">🪧</div><div class="product-name">Safety Signages (Full Range)</div><div class="product-desc">Mandatory, prohibition, warning, and emergency signages for all industrial locations.</div><div class="product-badge">IS 9457</div></div>
+        <div class="product-card"><div class="product-emoji">🟢</div><div class="product-name">Emergency Exit LED Signages</div><div class="product-desc">ANM-CLR/EEL/ALP Series. 3-hour battery backup, 280 lumens, IS 10322 certified.</div><div class="product-badge">IS 10322</div></div>
+      </div>
+    </div>
+
+    <!-- WORK WEAR -->
+    <div class="cat-section" id="cat-workwear">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🥼</div><div class="product-name">Aluminised Heat Suit</div><div class="product-desc">Full body radiant heat reflection to 1000°C. Foundry, smelting, glass manufacturing.</div><div class="product-badge">EN ISO 11612</div></div>
+        <div class="product-card"><div class="product-emoji">🥼</div><div class="product-name">Aluminised Long Coat</div><div class="product-desc">Upper body and arms. Radiant heat to 1000°C. Furnace adjacent work needing mobility.</div><div class="product-badge">EN ISO 11612</div></div>
+        <div class="product-card"><div class="product-emoji">🧥</div><div class="product-name">Flash Fire Protection Suit</div><div class="product-desc">Flame retardant, self-extinguishing. Petrochemical and gas plant daily wear.</div><div class="product-badge">EN ISO 11612 + EN ISO 1149</div></div>
+        <div class="product-card"><div class="product-emoji">🧥</div><div class="product-name">Chemical Protection Coverall Type 5</div><div class="product-desc">Solid particle infiltration barrier. Asbestos removal, pesticide application.</div><div class="product-badge">EN 13982-1</div></div>
+        <div class="product-card"><div class="product-emoji">🧥</div><div class="product-name">Chemical Protection Coverall Type 6</div><div class="product-desc">Liquid spray and mist barrier. Low-concentration chemical spray and light cleaning.</div><div class="product-badge">EN 13034</div></div>
+        <div class="product-card"><div class="product-emoji">🧥</div><div class="product-name">Disposable Coveralls</div><div class="product-desc">Tyvek-type. Particulate + light liquid barrier. Cleanrooms, pharma, food manufacturing.</div><div class="product-badge">EN 13982-1</div></div>
+        <div class="product-card"><div class="product-emoji">🦺</div><div class="product-name">Leader Pro Safety Jacket</div><div class="product-desc">Hi-vis jacket Class 2. For construction supervisors and site leaders.</div><div class="product-badge">EN ISO 20471 Class 2</div></div>
+        <div class="product-card"><div class="product-emoji">🦺</div><div class="product-name">Triple Band Jacket</div><div class="product-desc">Three retroreflective strips. High visibility for road and outdoor workers.</div><div class="product-badge">EN ISO 20471</div></div>
+        <div class="product-card"><div class="product-emoji">🦺</div><div class="product-name">Dual Colour Hi-Vis Jacket</div><div class="product-desc">Two-tone hi-vis for maximum daytime and nighttime conspicuity. Road workers.</div><div class="product-badge">EN ISO 20471 Class 2/3</div></div>
+        <div class="product-card"><div class="product-emoji">🦺</div><div class="product-name">Ultra Glow Safety Jacket</div><div class="product-desc">Premium Grade 3 hi-vis with maximum fluorescent and reflective coverage.</div><div class="product-badge">EN ISO 20471 Class 3</div></div>
+        <div class="product-card"><div class="product-emoji">🦺</div><div class="product-name">Hi-Vis Button Jacket</div><div class="product-desc">Button-front hi-vis jacket. Comfortable and easy to don/doff in industrial use.</div><div class="product-badge">EN ISO 20471</div></div>
+        <div class="product-card"><div class="product-emoji">➡️</div><div class="product-name">Reflective Cross Belt</div><div class="product-desc">Retroreflective belt worn over clothing for quick hi-vis enhancement.</div><div class="product-badge">IS</div></div>
+        <div class="product-card"><div class="product-emoji">👕</div><div class="product-name">Reflective Polo T-Shirts</div><div class="product-desc">Hi-vis polo shirts with reflective tape. Smart safety workwear for supervisors.</div><div class="product-badge">EN ISO 20471</div></div>
+        <div class="product-card"><div class="product-emoji">👕</div><div class="product-name">Dual Band Hi-Vis Polo</div><div class="product-desc">Two-band reflective polo T-shirt. Suitable for general site and outdoor environments.</div><div class="product-badge">EN ISO 20471</div></div>
+      </div>
+    </div>
+
+    <!-- ROAD SAFETY -->
+    <div class="cat-section" id="cat-road">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🚧</div><div class="product-name">ABS Plastic Speed Breakers</div><div class="product-desc">Modular bolt-down. Easy installation — no road cutting. Factory entries and parking.</div><div class="product-badge">IRC:SP-55</div></div>
+        <div class="product-card"><div class="product-emoji">🚧</div><div class="product-name">Rubber Speed Breakers</div><div class="product-desc">Heavy rubber, steel anchor. High-traffic roads and HGV use. 3–4m widths.</div><div class="product-badge">IRC:SP-55</div></div>
+        <div class="product-card"><div class="product-emoji">〰️</div><div class="product-name">Rumble Strips (Rubber)</div><div class="product-desc">Low-profile, self-adhesive. Tactile vibration warning at junctions and crossings.</div><div class="product-badge">IRC</div></div>
+        <div class="product-card"><div class="product-emoji">🔌</div><div class="product-name">Cable Protector (2/3/5 channel)</div><div class="product-desc">PVC/rubber ramp. Protects cables at events, site offices, and temporary crossings.</div><div class="product-badge">PVC/Rubber</div></div>
+        <div class="product-card"><div class="product-emoji">💡</div><div class="product-name">ABS Road Studs (Cat Eyes)</div><div class="product-desc">Retroreflective road stud. Visible from 60m+ in headlights. White/red.</div><div class="product-badge">IS</div></div>
+        <div class="product-card"><div class="product-emoji">☀️</div><div class="product-name">Solar Road Studs</div><div class="product-desc">IP68, solar LED. Visible in rain, fog, darkness. Unlit roads and dark car parks.</div><div class="product-badge">IP68</div></div>
+        <div class="product-card"><div class="product-emoji">🚧</div><div class="product-name">Traffic Spring Post / Delineator</div><div class="product-desc">Flexible HDPE, returns upright after impact. 750mm or 1000mm. Traffic channelling.</div><div class="product-badge">EN 13422</div></div>
+        <div class="product-card"><div class="product-emoji">🔶</div><div class="product-name">PVC Safety Cones</div><div class="product-desc">300/500/750/1000mm heights. Retroreflective collar. General traffic control.</div><div class="product-badge">EN 13422</div></div>
+        <div class="product-card"><div class="product-emoji">🛢️</div><div class="product-name">Water-Filled Road Barriers</div><div class="product-desc">HDPE modular, stackable. Road works, temporary diversions, event control.</div><div class="product-badge">NHAI</div></div>
+        <div class="product-card"><div class="product-emoji">🚦</div><div class="product-name">Boom Barriers</div><div class="product-desc">Manual/motorised aluminium arm. 3m, 4m, 6m lengths. Factory and office gates.</div><div class="product-badge">Manual / Electric</div></div>
+        <div class="product-card"><div class="product-emoji">🔶</div><div class="product-name">Thermoplastic Road Markings</div><div class="product-desc">Hot-applied IS 73 compliant. Retroreflective glass beads. Parking bays, crosswalks.</div><div class="product-badge">IS 73</div></div>
+        <div class="product-card"><div class="product-emoji">🔍</div><div class="product-name">Under Car Security Mirror</div><div class="product-desc">Telescopic inspection mirror for vehicle undercarriage security check.</div><div class="product-badge">Security</div></div>
+        <div class="product-card"><div class="product-emoji">🔵</div><div class="product-name">Convex Blind View Mirror</div><div class="product-desc">Wide-angle convex mirror for blind spots in car parks and warehouse aisles.</div><div class="product-badge">Traffic Safety</div></div>
+        <div class="product-card"><div class="product-emoji">🔵</div><div class="product-name">Dome Blind View Mirror</div><div class="product-desc">360° dome mirror for full-area surveillance of indoor junctions and corners.</div><div class="product-badge">Traffic Safety</div></div>
+        <div class="product-card"><div class="product-emoji">🅿️</div><div class="product-name">Car Wheel Stoppers</div><div class="product-desc">Rubber/PVC wheel chocks for all parking bays. Prevents vehicle overrun.</div><div class="product-badge">Parking</div></div>
+        <div class="product-card"><div class="product-emoji">🚧</div><div class="product-name">Metal Expandable Barrier</div><div class="product-desc">Expandable crowd and traffic control barrier. Events, access control, perimeters.</div><div class="product-badge">Metal</div></div>
+        <div class="product-card"><div class="product-emoji">🟡</div><div class="product-name">Caution Barricade Tape</div><div class="product-desc">Yellow/black or red/white striped warning tape for hazard demarcation.</div><div class="product-badge">IS</div></div>
+        <div class="product-card"><div class="product-emoji">🛡️</div><div class="product-name">Column Guards</div><div class="product-desc">PVC/foam guards to protect car park columns from vehicle impact damage.</div><div class="product-badge">Parking</div></div>
+        <div class="product-card"><div class="product-emoji">🟠</div><div class="product-name">Traffic Warning Signages</div><div class="product-desc">Full IRC:SP-55 compliant range. Roadwork ahead, speed limits, lane closures.</div><div class="product-badge">IRC:SP-55</div></div>
+        <div class="product-card"><div class="product-emoji">🚦</div><div class="product-name">Traffic Safety Baton (LED)</div><div class="product-desc">LED baton for traffic marshals. Visible in all light conditions. Class 3 hi-vis required alongside.</div><div class="product-badge">Traffic Marshal</div></div>
+      </div>
+    </div>
+
+    <!-- FALL PROTECTION -->
+    <div class="cat-section" id="cat-fall">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🪝</div><div class="product-name">Full Body Harness</div><div class="product-desc">IS 3521 / EN 361. Dorsal D-ring for arrest, sternal for rescue, side for positioning.</div><div class="product-badge">IS 3521 / EN 361</div></div>
+        <div class="product-card"><div class="product-emoji">🪝</div><div class="product-name">Seat Harness</div><div class="product-desc">For rope access and suspended work positioning. Used with descent device.</div><div class="product-badge">EN 358</div></div>
+        <div class="product-card"><div class="product-emoji">🦺</div><div class="product-name">Jacket with Integrated Harness</div><div class="product-desc">Hi-vis jacket with built-in harness — solves hi-vis over/under harness layering problem.</div><div class="product-badge">EN 361 + EN ISO 20471</div></div>
+        <div class="product-card"><div class="product-emoji">🔗</div><div class="product-name">Shock-Absorbing Lanyard</div><div class="product-desc">EN 355. Max 6kN arrest force. Standard for working at height — always specify over fixed lanyard.</div><div class="product-badge">EN 355</div></div>
+        <div class="product-card"><div class="product-emoji">🔗</div><div class="product-name">Y-Lanyard (Twin Leg)</div><div class="product-desc">100% tie-off during transitions across structures. Shock absorbing on both legs.</div><div class="product-badge">EN 355 + EN 354</div></div>
+        <div class="product-card"><div class="product-emoji">🔗</div><div class="product-name">Webbing & Lanyards (Range)</div><div class="product-desc">Fixed lanyards, restraint lanyards, and webbing sets for positioning and restraint.</div><div class="product-badge">EN 354 / EN 358</div></div>
+        <div class="product-card"><div class="product-emoji">🔄</div><div class="product-name">Retractable Fall Arrestors (SRL)</div><div class="product-desc">EN 360. 3–30m cable/webbing. Locks within milliseconds. Maximum protection, minimum fall distance.</div><div class="product-badge">EN 360</div></div>
+        <div class="product-card"><div class="product-emoji">🔩</div><div class="product-name">Connectors (Karabiners)</div><div class="product-desc">Screw-gate and auto-locking connectors for harness attachment points.</div><div class="product-badge">EN 362</div></div>
+        <div class="product-card"><div class="product-emoji">⚓</div><div class="product-name">Polyamide Anchor Rope</div><div class="product-desc">22kN min. Wrap around beams and columns for temporary anchor creation.</div><div class="product-badge">EN 354</div></div>
+        <div class="product-card"><div class="product-emoji">⚓</div><div class="product-name">Braided Rope</div><div class="product-desc">18kN. Vertical lifeline for rope access and confined space. Used with rope grab.</div><div class="product-badge">EN 1891</div></div>
+        <div class="product-card"><div class="product-emoji">🕸️</div><div class="product-name">Safety Nets</div><div class="product-desc">EN 1263-1/2. Polyamide. Max 100×100mm mesh. Passive protection — catches workers AND falling objects.</div><div class="product-badge">EN 1263-1</div></div>
+      </div>
+    </div>
+
+    <!-- GENERAL SAFETY -->
+    <div class="cat-section" id="cat-general">
+      <div class="products-grid">
+        <div class="product-card"><div class="product-emoji">🔒</div><div class="product-name">Electrical Safety LOTO Kit</div><div class="product-desc">Complete kit: padlocks, hasps, tags, breaker lockouts, cable lockout. Multi-device.</div><div class="product-badge">IS / OSHA</div></div>
+        <div class="product-card"><div class="product-emoji">🔒</div><div class="product-name">Circuit Breaker Lockout</div><div class="product-desc">Clamp body around MCB/MCCB in OFF position. Multiple sizes available.</div><div class="product-badge">LOTO</div></div>
+        <div class="product-card"><div class="product-emoji">🔒</div><div class="product-name">Cable LOTO Device</div><div class="product-desc">Flexible cable threads through multiple isolation points simultaneously.</div><div class="product-badge">LOTO</div></div>
+        <div class="product-card"><div class="product-emoji">🔒</div><div class="product-name">Gate Valve Lockout</div><div class="product-desc">Prevents handwheel rotation. 50–300mm diameter. Process piping isolation.</div><div class="product-badge">LOTO</div></div>
+        <div class="product-card"><div class="product-emoji">🔒</div><div class="product-name">Ball Valve Lockout</div><div class="product-desc">Locks ball valve in open or closed position during maintenance.</div><div class="product-badge">LOTO</div></div>
+        <div class="product-card"><div class="product-emoji">🔒</div><div class="product-name">Lockout Hasp (6-hole)</div><div class="product-desc">Multi-worker isolation. Last worker removes last padlock. Critical for team maintenance.</div><div class="product-badge">LOTO</div></div>
+        <div class="product-card"><div class="product-emoji">🧪</div><div class="product-name">Chemical Spill Kit 15L</div><div class="product-desc">Multi-purpose portable spill kit. For chemical workstations and lab areas.</div><div class="product-badge">EN</div></div>
+        <div class="product-card"><div class="product-emoji">🧪</div><div class="product-name">Chemical Spill Kit 75L with Bin</div><div class="product-desc">Large-capacity wheeled spill response bin. Chemical storage areas and loading bays.</div><div class="product-badge">EN</div></div>
+        <div class="product-card"><div class="product-emoji">🧪</div><div class="product-name">Acid Absorption Pads</div><div class="product-desc">Chemically resistant pads that neutralise and absorb acid spills.</div><div class="product-badge">Chemical Safety</div></div>
+        <div class="product-card"><div class="product-emoji">🧪</div><div class="product-name">Absorption Socks</div><div class="product-desc">Multi-purpose socks to contain and absorb liquid spills and create berms.</div><div class="product-badge">Chemical Safety</div></div>
+        <div class="product-card"><div class="product-emoji">⚡</div><div class="product-name">Electrical Insulation Mat</div><div class="product-desc">High-grade dielectric rubber. 11kV or 33kV rated. In front of ALL electrical panels.</div><div class="product-badge">IS 15652</div></div>
+        <div class="product-card"><div class="product-emoji">🩹</div><div class="product-name">First Aid Kits</div><div class="product-desc">IS 13151 compliant kits. Sized for 1–150, 150–500, and 500+ worker facilities.</div><div class="product-badge">IS 13151</div></div>
+        <div class="product-card"><div class="product-emoji">💨</div><div class="product-name">Wind Sock</div><div class="product-desc">Fabric cone showing wind direction and relative speed. Chemical and LPG facilities.</div><div class="product-badge">Industrial</div></div>
+        <div class="product-card"><div class="product-emoji">⚡</div><div class="product-name">Spark Arrestors</div><div class="product-desc">Prevents combustible particle discharge from exhaust systems in hazardous areas.</div><div class="product-badge">ATEX</div></div>
+        <div class="product-card"><div class="product-emoji">🪟</div><div class="product-name">Dust Curtains</div><div class="product-desc">PVC strip curtains for dust and noise containment between work zones.</div><div class="product-badge">Industrial</div></div>
+        <div class="product-card"><div class="product-emoji">🪜</div><div class="product-name">Little Giant Safety Ladder</div><div class="product-desc">Multi-position aluminium ladder system. Versatile configurations for all tasks.</div><div class="product-badge">IS 4130</div></div>
+        <div class="product-card"><div class="product-emoji">🪜</div><div class="product-name">Tower Extension Ladder</div><div class="product-desc">Telescopic aluminium extension ladder for reaching maximum heights safely.</div><div class="product-badge">IS 4130</div></div>
+        <div class="product-card"><div class="product-emoji">🪜</div><div class="product-name">FRP Ladders</div><div class="product-desc">Non-conductive fibre reinforced polymer. MANDATORY for electrical work near live equipment.</div><div class="product-badge">IS 4130 / Non-conductive</div></div>
+        <div class="product-card"><div class="product-emoji">🪜</div><div class="product-name">Aluminium Scaffolding</div><div class="product-desc">Mobile scaffolding tower for indoor maintenance, painting, and installation work.</div><div class="product-badge">EN 1004</div></div>
+        <div class="product-card"><div class="product-emoji">🐄</div><div class="product-name">Reflective Animal Collars</div><div class="product-desc">Retroreflective adjustable collars for livestock — keeps animals visible day and night on roads.</div><div class="product-badge">Animal Safety</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ FIRE SAFETY DEEP DIVE ═══════════════════ -->
+<section id="fire">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">Chapter 01</div>
+      <h2 style="color:var(--white)">Fire Safety — Know<br>What's Burning</h2>
+      <p>Correct extinguisher selection starts with knowing the fire class. Using the wrong extinguisher can make a fire worse.</p>
+    </div>
+
+    <div class="fire-grid">
+      <div class="fade-up">
+        <h3 style="color:var(--white); margin-bottom:20px; font-size:1rem; font-family:'Barlow Condensed'; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Fire Classes — What Is Burning?</h3>
+        <div class="fire-classes">
+          <div class="fire-class-row">
+            <div class="fire-badge a">A</div>
+            <div class="fire-class-info">
+              <div class="fire-class-name">Ordinary Combustibles</div>
+              <div class="fire-class-materials">Wood, paper, cloth, rubber, plastics → Water, Foam, ABC DCP</div>
+            </div>
+          </div>
+          <div class="fire-class-row">
+            <div class="fire-badge b">B</div>
+            <div class="fire-class-info">
+              <div class="fire-class-name">Flammable Liquids</div>
+              <div class="fire-class-materials">Petrol, diesel, oil, paint, solvents → Foam, CO₂, ABC DCP</div>
+            </div>
+          </div>
+          <div class="fire-class-row">
+            <div class="fire-badge c">C</div>
+            <div class="fire-class-info">
+              <div class="fire-class-name">Flammable Gases</div>
+              <div class="fire-class-materials">LPG, CNG, acetylene → ABC DCP (isolate gas first)</div>
+            </div>
+          </div>
+          <div class="fire-class-row">
+            <div class="fire-badge d">D</div>
+            <div class="fire-class-info">
+              <div class="fire-class-name">Combustible Metals</div>
+              <div class="fire-class-materials">Magnesium, sodium, lithium → Class D powder ONLY ⚠️</div>
+            </div>
+          </div>
+          <div class="fire-class-row">
+            <div class="fire-badge e">E</div>
+            <div class="fire-class-info">
+              <div class="fire-class-name">Electrical Equipment</div>
+              <div class="fire-class-materials">Panels, motors, servers → CO₂, ABC DCP (never water)</div>
+            </div>
+          </div>
+          <div class="fire-class-row">
+            <div class="fire-badge f">F/K</div>
+            <div class="fire-class-info">
+              <div class="fire-class-name">Cooking Oils & Fats</div>
+              <div class="fire-class-materials">Deep fryer oil, ghee → Wet Chemical ONLY</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:20px">
+          <span class="notice-icon">⚠️</span>
+          <div class="notice-text"><strong>IS 2190 Placement Rule:</strong> Maximum 15m travel distance to nearest extinguisher. One 9kg ABC DCP per 100 sqm of ordinary risk floor area. One CO₂ within 5m of each major electrical panel.</div>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.2s">
+        <h3 style="color:var(--white); margin-bottom:20px; font-size:1rem; font-family:'Barlow Condensed'; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Extinguisher Types</h3>
+        <div class="extinguisher-cards">
+          <div class="ext-card">
+            <div class="ext-icon">🧯</div>
+            <div class="ext-name">ABC DCP Powder</div>
+            <div class="ext-desc">Breaks chemical chain reaction. 1–9kg portable, 25–75kg trolley. 3–5m range. IS 2171. Best for factory floors and warehouses.</div>
+          </div>
+          <div class="ext-card">
+            <div class="ext-icon">❄️</div>
+            <div class="ext-name">CO₂</div>
+            <div class="ext-desc">Removes oxygen. Zero residue. Only safe for electronics. IS 2878. 2–22.5kg. ~8s discharge — use decisively.</div>
+          </div>
+          <div class="ext-card">
+            <div class="ext-icon">🫧</div>
+            <div class="ext-name">AFFF Foam</div>
+            <div class="ext-desc">Seals fuel surface. 6–100L. Class B liquid fires. Petrol storage, paint shops. IS 13386. Never on electrical.</div>
+          </div>
+          <div class="ext-card">
+            <div class="ext-icon">⭕</div>
+            <div class="ext-name">Fire Ball (AFO)</div>
+            <div class="ext-desc">Passive auto-activation in 3–10s. Works when nobody is present. Ideal for generator rooms and server racks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FALL PROTECTION ═══════════════════ -->
+<section id="fall">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">Chapter 02</div>
+      <h2 style="color:var(--white)">Fall Protection —<br>The Hierarchy</h2>
+      <p>Fall from height is the #1 cause of construction fatalities in India. Always follow the protection hierarchy.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start">
+      <div class="fade-up">
+        <div class="hierarchy">
+          <div class="hierarchy-step">
+            <div class="hierarchy-num">1</div>
+            <div class="hierarchy-content">
+              <h4>Eliminate</h4>
+              <p>Design out the need to work at height — ground-level prefabrication, remote tools, aerial platforms.</p>
+            </div>
+          </div>
+          <div class="hierarchy-step">
+            <div class="hierarchy-num">2</div>
+            <div class="hierarchy-content">
+              <h4>Prevent (Passive)</h4>
+              <p>Fixed guardrails, parapet walls, floor hole covers — protects everyone without active participation.</p>
+            </div>
+          </div>
+          <div class="hierarchy-step">
+            <div class="hierarchy-num">3</div>
+            <div class="hierarchy-content">
+              <h4>Arrest (Active)</h4>
+              <p>Full body harness + shock-absorbing lanyard + rated anchor. Requires training and inspection.</p>
+            </div>
+          </div>
+          <div class="hierarchy-step">
+            <div class="hierarchy-num">4</div>
+            <div class="hierarchy-content">
+              <h4>Rescue</h4>
+              <p>Plan rescue BEFORE work starts. Suspension trauma clock begins immediately on fall — 6–15 minutes maximum.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.2s">
+        <div class="notice" style="background:rgba(249,101,0,0.07); border-color:rgba(249,101,0,0.3); margin-bottom:20px">
+          <span class="notice-icon">🪝</span>
+          <div class="notice-text"><strong style="color:var(--orange)">Anchor Rule:</strong> Always anchor ABOVE the dorsal D-ring. Minimum 15kN rated anchor. A standard lanyard without shock absorber can transmit 12–15kN — potentially fatal. Always specify shock-absorbing lanyards (max 6kN).</div>
+        </div>
+
+        <div class="trauma-box">
+          <h4>⚠️ SUSPENSION TRAUMA WARNING</h4>
+          <p>A suspended worker has only <strong style="color:#ef4444">6–15 minutes</strong> before blood pools in the legs, causing unconsciousness and potential cardiac arrest. ALWAYS have a documented rescue plan before any height work begins. Anti-suspension trauma straps extend safe suspension time.</p>
+        </div>
+
+        <div style="margin-top:20px; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:20px">
+          <h4 style="font-family:'Barlow Condensed'; font-size:0.9rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--white); margin-bottom:12px">Legal Requirement (India)</h4>
+          <p style="font-size:0.82rem; color:var(--muted)">Fall protection is mandatory at <strong style="color:var(--text)">1.8m and above</strong> under Indian law. BOCWA 1996 — height death is a criminal matter. Employer faces prosecution, not just fines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ LED SIGNAGES ═══════════════════ -->
+<section id="led">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">LED Emergency Signages</div>
+      <h2 style="color:var(--white)">Emergency Exit Signs<br>That Work in the Dark</h2>
+      <p>IS 10322 certified LED emergency signages with 3-hour battery backup. Powered by SMD high-bright LEDs.</p>
+    </div>
+
+    <div class="led-grid">
+      <div class="fade-up">
+        <div class="led-features">
+          <div class="led-feature">
+            <span class="led-feature-icon">🔋</span>
+            <div class="led-feature-text">
+              <div class="led-feature-label">Battery Backup</div>
+              <div class="led-feature-value">3 hours — 3.7V DC Li-ion 2200mAh</div>
+            </div>
+          </div>
+          <div class="led-feature">
+            <span class="led-feature-icon">💡</span>
+            <div class="led-feature-text">
+              <div class="led-feature-label">Luminous Output</div>
+              <div class="led-feature-value">280 lumens — SMD high-bright LEDs</div>
+            </div>
+          </div>
+          <div class="led-feature">
+            <span class="led-feature-icon">🔌</span>
+            <div class="led-feature-text">
+              <div class="led-feature-label">Power Supply</div>
+              <div class="led-feature-value">230V AC, 50Hz, 4W, PF ≥ 0.80</div>
+            </div>
+          </div>
+          <div class="led-feature">
+            <span class="led-feature-icon">🌡️</span>
+            <div class="led-feature-text">
+              <div class="led-feature-label">Operating Temperature</div>
+              <div class="led-feature-value">Up to 45°C — suitable for Indian conditions</div>
+            </div>
+          </div>
+          <div class="led-feature">
+            <span class="led-feature-icon">🛡️</span>
+            <div class="led-feature-text">
+              <div class="led-feature-label">Ingress Protection</div>
+              <div class="led-feature-value">IP20 — indoor installation</div>
+            </div>
+          </div>
+          <div class="led-feature">
+            <span class="led-feature-icon">🏭</span>
+            <div class="led-feature-text">
+              <div class="led-feature-label">Make In India</div>
+              <div class="led-feature-value">IS 10322 (Part 5/Sec 8): 2013 — R-72012750</div>
+            </div>
+          </div>
+          <div class="led-feature">
+            <span class="led-feature-icon">🔄</span>
+            <div class="led-feature-text">
+              <div class="led-feature-label">Recharging Cycle</div>
+              <div class="led-feature-value">24-hour recharge — constant current charging</div>
+            </div>
+          </div>
+          <div class="led-feature">
+            <span class="led-feature-icon">🏠</span>
+            <div class="led-feature-text">
+              <div class="led-feature-label">Mounting Options</div>
+              <div class="led-feature-value">Wall mount / Ceiling hanging / Side mounting</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="led-models fade-up" style="transition-delay:0.2s">
+        <div class="led-model-card">
+          <div class="led-model-id">Model ANM-CLR230VBB</div>
+          <div class="led-model-name">Compact Emergency Exit Sign</div>
+          <div class="led-specs">
+            <div class="led-spec-item">Size: <span>355 × 140 mm</span></div>
+            <div class="led-spec-item">Color: <span>Green / Red</span></div>
+            <div class="led-spec-item">Base: <span>Acrylic</span></div>
+            <div class="led-spec-item">Display: <span>Single Side</span></div>
+            <div class="led-spec-item">Panel: <span>0.8mm PC + UV Print</span></div>
+            <div class="led-spec-item">Sign Height: <span>~4 Inch</span></div>
+          </div>
+        </div>
+
+        <div class="led-model-card">
+          <div class="led-model-id">Model ANM-EEL230VBB</div>
+          <div class="led-model-name">Slim Emergency Exit Sign</div>
+          <div class="led-specs">
+            <div class="led-spec-item">Size: <span>320 × 180 mm</span></div>
+            <div class="led-spec-item">Front: <span>265 × 130 mm</span></div>
+            <div class="led-spec-item">Color: <span>Green / Red</span></div>
+            <div class="led-spec-item">Display: <span>Single Side</span></div>
+            <div class="led-spec-item">Backup: <span>3 Hours</span></div>
+            <div class="led-spec-item">Install: <span>Easy Wall Mount</span></div>
+          </div>
+        </div>
+
+        <div class="led-model-card">
+          <div class="led-model-id">Model ANM-ALP230VBB(HL)</div>
+          <div class="led-model-name">Large Format Emergency Exit — Twin Beam Halogen</div>
+          <div class="led-specs">
+            <div class="led-spec-item">Profile: <span>24 / 23.5 / 18 / 12 / 10.5 Inch</span></div>
+            <div class="led-spec-item">Mounting: <span>Wall / Ceiling / Side</span></div>
+            <div class="led-spec-item">Type: <span>Non-maintained</span></div>
+            <div class="led-spec-item">Custom: <span>Logo printing available</span></div>
+            <div class="led-spec-item">Standard: <span>IS 10322</span></div>
+            <div class="led-spec-item">Origin: <span>Make in India</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ STANDARDS ═══════════════════ -->
+<section id="standards">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="tag">Compliance Reference</div>
+      <h2 style="color:var(--white)">Standards & Compliance<br>We Supply To</h2>
+      <p>Every product we supply is traceable to a standard. We reference these for tenders, audits, and compliance gap closures.</p>
+    </div>
+
+    <div class="standards-grid">
+      <div class="std-card fade-up"><div class="std-code">IS 2925</div><div class="std-desc">Industrial Safety Helmets — mandatory for all helmets supplied to Indian industrial sites.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 15298</div><div class="std-desc">Safety Footwear — S1 to S5 feature ratings for Indian industrial and construction footwear.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 2171 / IS 2878</div><div class="std-desc">Fire Extinguishers — DCP (2171), CO₂ (2878). Mandatory for all industrial extinguishers.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 2190</div><div class="std-desc">Fire Extinguisher Selection, Installation & Maintenance — placement rules and service schedules.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 15105</div><div class="std-desc">Automatic Sprinkler Systems — NBC 2016 mandatory for buildings above 15m height.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 3521</div><div class="std-desc">Industrial Safety Belts and Harnesses — Indian standard for fall arrest harnesses.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 9473 / EN 149</div><div class="std-desc">Respiratory Protective Devices — disposable FFP1/FFP2/FFP3 masks and N95.</div></div>
+      <div class="std-card fade-up"><div class="std-code">EN 361 / EN 355</div><div class="std-desc">Full Body Harness and Shock Absorbing Lanyards — European fall arrest standards.</div></div>
+      <div class="std-card fade-up"><div class="std-code">EN 388 / EN 374</div><div class="std-desc">Protective Gloves — mechanical (EN 388) and chemical (EN 374) resistance ratings.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 10322</div><div class="std-desc">LED Emergency Lighting & Exit Signs — Part 5, Section 8: 2013. R-72012750 certified.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IRC:SP-55 / IRC:67</div><div class="std-desc">Indian Road Congress — Traffic Management in Work Zones. Mandatory for NHAI projects.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 13151</div><div class="std-desc">First Aid Kits — Factories Act requirements for workforce-size-based first aid provision.</div></div>
+      <div class="std-card fade-up"><div class="std-code">EN ISO 20471</div><div class="std-desc">High-Visibility Clothing — Class 1/2/3 ratings based on fluorescent and reflective coverage.</div></div>
+      <div class="std-card fade-up"><div class="std-code">EN ISO 11612</div><div class="std-desc">Flame Retardant Protective Clothing — aluminised suits, flash fire suits, FR coveralls.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 5182 / MoRTH</div><div class="std-desc">Road Safety Signs & Retroreflective Sheeting — Type I/II/III for highway signage.</div></div>
+      <div class="std-card fade-up"><div class="std-code">ANSI Z358.1</div><div class="std-desc">Emergency Eye Wash Stations — 10-second rule, 20-minute continuous flow at 1.5L/min per eye.</div></div>
+      <div class="std-card fade-up"><div class="std-code">EN 1263-1/2</div><div class="std-desc">Safety Nets — Maximum 100×100mm mesh. Polyamide only. 3kN drop test certification.</div></div>
+      <div class="std-card fade-up"><div class="std-code">IS 15652 / IS</div><div class="std-desc">Electrical Insulation Mats — 11kV and 33kV rated dielectric rubber mats for panels.</div></div>
+    </div>
+
+    <div class="notice" style="margin-top:32px">
+      <span class="notice-icon">📋</span>
+      <div class="notice-text"><strong>Factories Act 1948 (Sections 11–41):</strong> Non-compliance penalty — ₹1–₹2 lakh fine + imprisonment up to 2 years (Section 92). BOCWA 1996 — ₹2 lakh fine + 3 months imprisonment per offence. Maharashtra Fire Prevention Rules — facility closure order possible.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <div class="tag">Get In Touch</div>
+        <h2>Request a Quote<br>or Site Visit</h2>
+        <p>We serve clients across Nashik, Maharashtra and beyond. Reach out for product enquiries, safety audits, fire extinguisher servicing, GeM supply, or bulk procurement.</p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-item-icon">📍</span>
+            <div>
+              <div class="contact-item-label">Registered Office</div>
+              <div class="contact-item-value">8, Jodhraj Mahal, Nr. ABB Circle,<br>Above Radhika Restaurant, Mahatma Nagar,<br>Nashik (Maharashtra) — 422005</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">📞</span>
+            <div>
+              <div class="contact-item-label">Phone / WhatsApp</div>
+              <div class="contact-item-value">
+                <a href="tel:+918767271310">+91 87672 71310</a> &nbsp;|&nbsp;
+                <a href="tel:+917887830790">+91 78878 30790</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">✉️</span>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">
+                <a href="mailto:sales@anmolsafetech.com">sales@anmolsafetech.com</a><br>
+                <a href="mailto:anmolsafetech@gmail.com">anmolsafetech@gmail.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">🌐</span>
+            <div>
+              <div class="contact-item-label">Website</div>
+              <div class="contact-item-value"><a href="http://www.anmolsafetech.com" target="_blank">www.anmolsafetech.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">🛒</span>
+            <div>
+              <div class="contact-item-label">Government Procurement</div>
+              <div class="contact-item-value">Registered on <strong>GeM Portal</strong> — Central & State Government supply</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form fade-up" style="transition-delay:0.2s">
+        <h3>Send an Enquiry</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" placeholder="Full Name">
+          </div>
+          <div class="form-group">
+            <label>Company / Factory</label>
+            <input type="text" placeholder="Organisation Name">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Product Category</label>
+          <select>
+            <option value="">— Select Category —</option>
+            <option>Head Protection</option>
+            <option>Eye & Face Protection</option>
+            <option>Foot Protection</option>
+            <option>Hearing Protection</option>
+            <option>Respiratory Protection</option>
+            <option>Hand Protection</option>
+            <option>Fire Safety Equipment</option>
+            <option>Signages & Floor Marking</option>
+            <option>Work Wear & Clothing</option>
+            <option>Road & Parking Safety</option>
+            <option>Fall Protection Systems</option>
+            <option>General Safety & Emergency</option>
+            <option>LED Emergency Signages</option>
+            <option>Multiple / Complete Safety Audit</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Message / Requirement</label>
+          <textarea placeholder="Describe your requirement — product type, quantity, application, site type..."></textarea>
+        </div>
+
+        <button class="form-submit" onclick="handleSubmit(this)">
+          📨 Send Enquiry
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="footer-logo">
+          <div class="footer-logo-icon">🛡️</div>
+          <div>
+            <div class="footer-logo-text">ANMOL SAFETECH</div>
+            <div style="font-size:0.6rem; letter-spacing:0.12em; color:var(--muted); font-family:'Barlow'; text-transform:uppercase;">Solutions · Nashik</div>
+          </div>
+        </a>
+        <div class="footer-tagline">"Safety Isn't Expensive, It's ANMOL"</div>
+        <p class="footer-desc">A professionally driven organisation committed to safeguarding lives and creating safer workplaces across industries — from Nashik and across Maharashtra.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products">Head Protection</a></li>
+          <li><a href="#products">Fire Safety</a></li>
+          <li><a href="#products">Fall Protection</a></li>
+          <li><a href="#products">Respiratory</a></li>
+          <li><a href="#products">Hand Protection</a></li>
+          <li><a href="#products">Road Safety</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Expertise</h4>
+        <ul>
+          <li><a href="#fire">Fire Risk Assessment</a></li>
+          <li><a href="#fall">Working at Height</a></li>
+          <li><a href="#standards">Compliance Standards</a></li>
+          <li><a href="#products">5S Implementation</a></li>
+          <li><a href="#products">LOTO Procedures</a></li>
+          <li><a href="#products">Confined Space</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+918767271310">📞 87672 71310</a></li>
+          <li><a href="tel:+917887830790">📞 78878 30790</a></li>
+          <li><a href="mailto:sales@anmolsafetech.com">✉️ sales@anmolsafetech.com</a></li>
+          <li><a href="http://www.anmolsafetech.com" target="_blank">🌐 anmolsafetech.com</a></li>
+          <li><a href="#contact">📍 Nashik, Maharashtra</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Anmol SafeTech Solutions. All rights reserved. | Nashik, Maharashtra — 422005</div>
+      <div class="footer-cert">
+        <span class="cert-badge">IS Certified</span>
+        <span class="cert-badge">CE Certified</span>
+        <span class="cert-badge">EN Certified</span>
+        <span class="cert-badge">GeM Registered</span>
+        <span class="cert-badge">Make in India</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+  // ── HAMBURGER MENU ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // ── PRODUCT TABS ──
+  const tabs = document.querySelectorAll('.cat-tab');
+  const sections = document.querySelectorAll('.cat-section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const cat = tab.dataset.cat;
+      tabs.forEach(t => t.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('cat-' + cat).classList.add('active');
+    });
+  });
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── BACK TO TOP ──
+  const backTop = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('show', window.scrollY > 400);
+  });
+
+  // ── FORM SUBMIT ──
+  function handleSubmit(btn) {
+    btn.textContent = '✅ Enquiry Sent — We\'ll contact you soon!';
+    btn.style.background = '#22c55e';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '📨 Send Enquiry';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 4000);
+  }
+
+  // ── NAV SCROLL EFFECT ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.style.background = 'rgba(11,15,20,0.98)';
+    } else {
+      navbar.style.background = 'rgba(11,15,20,0.92)';
+    }
+  });
+</script>
+</body>
+</html>
